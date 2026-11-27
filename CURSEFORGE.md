@@ -24,6 +24,12 @@ index and registers the presets in parallel.
 ## Changelog
 
 ### 1.3.2
+- **Create markets directly from JEI (`Shift + Right-Click`).** Admins can now `Shift + Right-Click`
+  any hovered item in JEI's ingredient list or bookmarks to create a StockMarket immediately without
+  using the built-in search picker, while keeping normal Right-Click ("Show Uses") intact. Shows a
+  Shift-hover tooltip status (`Create StockMarket` / `Market already exists`) and prints creation
+  status to chat so you can create multiple markets in a row. Completely optional (no dependency on
+  JEI; toggleable via `jeiShiftRightClickCreateMarket`).
 - **Fixed 2.2.0 depth-memory fade staggering (`VirtualOrderbookMixin`).** `fadeDepthMemory()` calls
   `initDepthMemory()` on every tick and relies on its early-return guard once initialised; injecting
   at `RETURN` overwrote `fadeClockSeconds` on every tick and broke fade accumulation. It now injects

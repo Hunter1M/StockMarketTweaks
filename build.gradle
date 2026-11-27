@@ -19,6 +19,13 @@ java {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'BlameJared Maven'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
 }
 
 neoForge {
@@ -59,6 +66,8 @@ neoForge {
 dependencies {
     // Mixin is provided at runtime by NeoForge; pin the compile-time version it ships.
     compileOnly 'org.spongepowered:mixin:0.8.7'
+    // Optional JEI API for Shift+Right-Click market creation (never loaded if JEI is absent).
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

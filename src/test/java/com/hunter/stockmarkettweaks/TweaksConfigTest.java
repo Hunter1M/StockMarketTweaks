@@ -65,6 +65,7 @@ class TweaksConfigTest {
     @Test
     void needsRewriteDetectsMissingKeysAndSanitisedValues() {
         TweaksConfig defaults = new TweaksConfig().sanitised();
+        assertTrue(defaults.jeiShiftRightClickCreateMarket);
         String upToDateJson = GSON.toJson(defaults);
         assertFalse(TweaksConfig.needsRewrite(upToDateJson, defaults));
 

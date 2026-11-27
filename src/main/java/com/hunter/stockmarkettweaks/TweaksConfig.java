@@ -106,6 +106,12 @@ public final class TweaksConfig {
      */
     public int cacheExistingMarketsMs = 2000;
 
+    /**
+     * Allow {@code Shift + Right-Click} on a hovered item in JEI (ingredient list or bookmarks)
+     * to immediately create a StockMarket for it. No-op when JEI is not installed.
+     */
+    public boolean jeiShiftRightClickCreateMarket = true;
+
     // ---------------------------------------------------------------------
 
     public static TweaksConfig get() {
@@ -141,7 +147,7 @@ public final class TweaksConfig {
         LOG.info("[StockMarketTweaks] Config: fastItemIdIndex={}, parallelPresetRegistration={}, threads={}, "
                         + "placeholderMode={}, marketIdCache={}, staggerTargetPriceBot={}, staggerDepthFade={}, "
                         + "priceStreamIntervalMs={}, searchDebounceMs={}, searchTextCache={}, fastPickerSearch={}, "
-                        + "existingMarketsMs={}, historyIndexes={}",
+                        + "existingMarketsMs={}, historyIndexes={}, jeiCreateMarket={}",
                 instance.enableFastItemIdIndex,
                 instance.enableParallelPresetRegistration,
                 instance.effectivePresetThreads(),
@@ -154,7 +160,8 @@ public final class TweaksConfig {
                 instance.cacheSearchDisplayText,
                 instance.fastItemPickerSearch,
                 instance.cacheExistingMarketsMs,
-                instance.createHistoryIndexes);
+                instance.createHistoryIndexes,
+                instance.jeiShiftRightClickCreateMarket);
     }
 
     public int effectivePresetThreads() {

@@ -32,7 +32,8 @@ See [DIAGNOSIS.md](DIAGNOSIS.md) for the full code walk-through.
 | 10 | Debounces the preset screens' and item picker's search rebuild by 150 ms while typing, while keeping non-search actions (category switch, Select All, item edits) instant. | Client mixin on `PresetEditorTab` / `CreateMarketTab` / `ItemSelectionView` |
 | 11 | Caches the tooltip-based search text (`ClientPlayerUtilities.getItemDisplayText`, which builds full item tooltips) per preset stack while a StockMarket screen is open, and replaces the item picker's O(N log N) tag-set sort and tooltip filter with cached equivalents. | Client mixin on `ClientPlayerUtilities` / `ItemSelectionView$SearchFilter` / `ItemSelectionView$TagSorter` |
 | 12 | Reuses the Create Markets tab's "already exists" market set for 2 s while the live market list is unchanged (invalidating immediately when markets are created or removed). | Client mixin on `CreateMarketTab` |
-| 13 | Prints per-phase timings (`DataManager.load`, full StockMarket server setup, preset registration) and live index statistics. | Log + `/stockmarkettweaks` |
+| 13 | Lets admins create a market directly from JEI (`Shift + Right-Click` on any hovered item in the ingredient list or bookmarks) without opening StockMarket's search picker, with chat status feedback and a Shift-hover tooltip hint. Optional (no-op without JEI). | Optional `@JeiPlugin` + client screen events |
+| 14 | Prints per-phase timings (`DataManager.load`, full StockMarket server setup, preset registration) and live index statistics. | Log + `/stockmarkettweaks` |
 
 Nothing is patched or overwritten in the original jars. Every hook degrades back to the original
 code path when a target cannot be resolved, so an update to StockMarket/BankSystem can at worst
@@ -129,6 +130,7 @@ milliseconds.
   "cacheSearchDisplayText": true,
   "fastItemPickerSearch": true,
   "cacheExistingMarketsMs": 2000,
+  "jeiShiftRightClickCreateMarket": true,
   "createHistoryIndexes": true
 }
 ```
@@ -151,6 +153,7 @@ milliseconds.
 | `cacheSearchDisplayText` | Cache tooltip-based search text for preset stacks while a StockMarket screen is open; plain items return their name without building a tooltip. |
 | `fastItemPickerSearch` | Replace the "add preset" item picker's filter (which builds a full tooltip per item) with a cached filter. |
 | `cacheExistingMarketsMs` | Reuse the Create Markets "already exists" set for this long. `0` = refresh on every rebuild. |
+| `jeiShiftRightClickCreateMarket` | Allow `Shift + Right-Click` on a hovered item in JEI (ingredient list or bookmarks) to create a StockMarket immediately. No-op when JEI is not installed. |
 | `createHistoryIndexes` | Add covering SQLite indexes for the order-history and market-price time queries (one-time, additive). |
 
 Ingame: `/stockmarkettweaks` (permission level 2) prints the current index statistics.

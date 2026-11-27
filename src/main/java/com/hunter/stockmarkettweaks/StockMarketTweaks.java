@@ -1,5 +1,6 @@
 package com.hunter.stockmarkettweaks;
 
+import com.hunter.stockmarkettweaks.client.ClientHooks;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -9,6 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -39,6 +41,9 @@ public final class StockMarketTweaks {
 
         NeoForge.EVENT_BUS.addListener(StockMarketTweaks::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(StockMarketTweaks::onServerStarted);
+        if (FMLEnvironment.dist.isClient()) {
+            ClientHooks.init();
+        }
 
         LOG.info("[StockMarketTweaks] Loaded (stockmarket {}, banksystem {}). Bridges: itemIDs={}, presets={}",
                 modVersion("stockmarket"), modVersion("banksystem"), bankBridge, presetBridge);
