@@ -81,4 +81,27 @@ public abstract class ItemIDManagerMixin {
     private static void stockmarkettweaks$renormalizeComponentIds(CallbackInfo ci) {
         ItemIdFastIndex.invalidate();
     }
+
+    /**
+     * 2.2.0: slave/master sync can adopt or overwrite an ItemID mapping directly via
+     * {@code adoptMasterItem}; invalidate the index whenever it mutates {@code itemIDMap}.
+     */
+    @Inject(method = "adoptMasterItem(Lnet/kroia/banksystem/util/ItemID;Lnet/minecraft/world/item/ItemStack;)Z",
+            at = @At("RETURN"), require = 0, remap = false)
+    private static void stockmarkettweaks$adoptMasterItem(CallbackInfoReturnable<Boolean> cir) {
+        if (Boolean.TRUE.equals(cir.getReturnValue())) {
+            ItemIdFastIndex.invalidate();
+        }
+    }
+
+    /**
+     * 2.2.0: full syncs can drop stale shorts from {@code itemIDMap}; invalidate if any were removed.
+     */
+    @Inject(method = "dropShortsMissingFromFullSync(Lnet/kroia/banksystem/networking/general/SyncItemIDsPacket;)I",
+            at = @At("RETURN"), require = 0, remap = false)
+    private static void stockmarkettweaks$dropShortsMissingFromFullSync(CallbackInfoReturnable<Integer> cir) {
+        if (cir.getReturnValueI() > 0) {
+            ItemIdFastIndex.invalidate();
+        }
+    }
 }

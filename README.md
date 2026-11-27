@@ -46,7 +46,7 @@ autosave, join sync) with impact/risk notes.
 
 * Minecraft **1.21.1**, NeoForge **21.1.x**
 * StockMarket **1.21.1-2.0.0+** and BankSystem **1.21.1-2.0.0+**
-  (written against the `mc_1.21.1` branch, i.e. 2.2.0; verified against the published 2.1.1 jars)
+  (verified against both **2.1.1** and **2.2.0** jars)
   — ModUtilities is embedded in BankSystem, so no separate download is needed
 * Architectury API (StockMarket requirement)
 

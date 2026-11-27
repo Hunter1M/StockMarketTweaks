@@ -24,6 +24,13 @@ index and registers the presets in parallel.
 ## Changelog
 
 ### 1.3.2
+- **Fixed 2.2.0 depth-memory fade staggering (`VirtualOrderbookMixin`).** `fadeDepthMemory()` calls
+  `initDepthMemory()` on every tick and relies on its early-return guard once initialised; injecting
+  at `RETURN` overwrote `fadeClockSeconds` on every tick and broke fade accumulation. It now injects
+  right after `fadeClockSeconds = 0.0` (`PUTFIELD`) so the phase is applied only on initialisation.
+- **Added 2.2.0 ItemID sync invalidation hooks (`ItemIDManagerMixin`).** `ItemIdFastIndex` now also
+  invalidates on BankSystem 2.2.0's `adoptMasterItem` and `dropShortsMissingFromFullSync` mutators
+  (`require = 0` so 2.1.x stays unaffected).
 - **Eliminated the item picker sort freeze on screen open.** ModUtilities' `TagSorter` rebuilt two
   tag sets and sorted/joined tag strings on every comparison when opening Management, Create
   Market, or Market Selector screens. It now caches each item's tag key once (identical sort order).
