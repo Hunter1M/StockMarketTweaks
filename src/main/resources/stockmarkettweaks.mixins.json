@@ -1,0 +1,31 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "com.hunter.stockmarkettweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.hunter.stockmarkettweaks.mixin.TweaksMixinPlugin",
+  "mixins": [
+    "banksystem.ItemIDManagerMixin",
+    "stockmarket.DatabaseManagerMixin",
+    "stockmarket.DataManagerMixin",
+    "stockmarket.MarketPriceStreamMixin",
+    "stockmarket.OrderbookMixin",
+    "stockmarket.ServerMarketManagerMixin",
+    "stockmarket.StockMarketBackendMixin",
+    "stockmarket.StockMarketPlaceholdersMixin",
+    "stockmarket.TargetPriceBotRuntimeDataMixin",
+    "stockmarket.VirtualOrderbookMixin"
+  ],
+  "client": [
+    "client.ClientPlayerUtilitiesMixin",
+    "client.CreateMarketTabMixin",
+    "client.ItemSelectionSearchFilterMixin",
+    "client.ItemSelectionTagSorterMixin",
+    "client.ItemSelectionViewMixin",
+    "client.PresetEditorTabMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

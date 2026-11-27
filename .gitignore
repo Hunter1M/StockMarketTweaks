@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+build/
+
+# Dev run directory (worlds, logs, downloaded mods)
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store

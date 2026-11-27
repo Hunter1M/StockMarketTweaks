@@ -1,0 +1,103 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_name
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    // Skip the decompile/recompile pipeline: we only need a compile/runtime classpath.
+    enable {
+        version = project.neoforge_version
+        disableRecompilation = true
+    }
+
+    // No access transformers are used.
+    validateAccessTransformers = true
+
+    runs {
+        client {
+            client()
+            if (findProperty('mixinDebug') == 'true') {
+                jvmArgument("-Dmixin.debug.verbose=true")
+                jvmArgument("-Dmixin.debug.export=true")
+            }
+        }
+        server {
+            server()
+            programArgument("--nogui")
+            if (findProperty('mixinDebug') == 'true') {
+                jvmArgument("-Dmixin.debug.verbose=true")
+                jvmArgument("-Dmixin.debug.export=true")
+            }
+        }
+    }
+
+    mods {
+        stockmarkettweaks {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Mixin is provided at runtime by NeoForge; pin the compile-time version it ships.
+    compileOnly 'org.spongepowered:mixin:0.8.7'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Config tests touch the logger but not Minecraft; keep the plain-JUnit classpath happy.
+    testImplementation 'org.slf4j:slf4j-api:2.0.13'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Belt-and-braces: FML's [[mixins]] block is the primary registration, but the classic
+// manifest attribute also works and is understood by every Mixin platform.
+jar {
+    manifest {
+        attributes(['MixinConfigs': 'stockmarkettweaks.mixins.json'])
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    inputs.property 'neoforge_version', project.neoforge_version
+    inputs.property 'stockmarket_version', project.stockmarket_version
+    inputs.property 'banksystem_version', project.banksystem_version
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(
+                version: project.version,
+                minecraft_version: project.minecraft_version,
+                neoforge_version: project.neoforge_version,
+                stockmarket_version: project.stockmarket_version,
+                banksystem_version: project.banksystem_version
+        )
+    }
+}
